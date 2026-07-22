@@ -1,0 +1,1487 @@
+/* Paleta de Colores de Alto Rendimiento - Dark Mode Premium */
+:root {
+    --bg-main: #09090b;
+    --bg-card: #18181b;
+    --border-color: #27272a;
+    --text-primary: #fafafa;
+    --text-secondary: #a0a0aa;
+    --accent-purple: #a855f7;
+    --accent-purple-hover: #c084fc;
+    --success-green: #22c55e;
+    --danger-red: #ef4444;
+    --warning-amber: #f59e0b;
+
+    /* Variables de Sombreado Premium */
+    --glow-purple: rgba(168, 85, 247, 0.15);
+    --transition-standard: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Barra de Carga Dinámica Superior NASA */
+.loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(to right, var(--accent-purple), #3b82f6);
+    z-index: 9999;
+    transition: width 0.4s ease, opacity 0.3s ease;
+    box-shadow: 0 0 8px var(--accent-purple);
+}
+
+/* Contenedor Principal */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Encabezado Corporativo */
+.main-header {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-logo {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: var(--transition-standard);
+}
+
+.brand-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, var(--accent-purple), #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-text small {
+    color: var(--text-secondary);
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Tarjetas Premium */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+    transition: var(--transition-standard);
+}
+
+.card:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: 0 12px 35px -8px rgba(168, 85, 247, 0.05);
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Estructuras de encabezados de Tarjeta */
+.card-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.card-header-wrapper h2 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Badges e Importadores */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-purple {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--accent-purple-hover);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.import-zone {
+    background-color: rgba(9, 9, 11, 0.5);
+    border: 2px dashed rgba(168, 85, 247, 0.4);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: var(--transition-standard);
+}
+
+.import-zone:hover {
+    border-color: var(--accent-purple);
+    background-color: rgba(168, 85, 247, 0.02);
+}
+
+.import-label {
+    color: var(--accent-purple-hover);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.import-help {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.import-zone input[type="file"] {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    font-size: 0.85rem;
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Grillas */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* Grupos de Entrada */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.accent-label {
+    color: var(--accent-purple-hover) !important;
+}
+
+.form-group-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bulk-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bulk-checkbox-wrapper input[type="checkbox"] {
+    cursor: pointer;
+    width: 15px;
+    height: 15px;
+}
+
+.bulk-checkbox-wrapper label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.form-group input,
+.form-group select {
+    background-color: #09090b;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-standard);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px var(--glow-purple);
+}
+
+/* Botones con Microinteracciones */
+.btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-standard);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background-color: var(--accent-purple);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-purple-hover);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+
+.btn-secondary {
+    background-color: #27272a;
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: #3f3f46;
+}
+
+.btn-danger {
+    background-color: var(--danger-red);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #f87171;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.btn-anexo {
+    background-color: #0284c7;
+    color: white;
+}
+
+.btn-anexo:hover {
+    background-color: #0ea5e9;
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.4);
+}
+
+.btn-success-premium {
+    background-color: var(--success-green);
+    color: #000000;
+}
+
+.btn-success-premium:hover {
+    background-color: #4ade80;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+.btn-success-standard {
+    background-color: #16a34a;
+    color: white;
+}
+
+.btn-success-standard:hover {
+    background-color: #22c55e;
+}
+
+.btn-blue-premium {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-blue-premium:hover {
+    background-color: #60a5fa;
+}
+
+.btn-anexo-dark {
+    background-color: #0284c7;
+    color: white;
+    width: 100%;
+}
+
+.btn-anexo-dark:hover {
+    background-color: #0ea5e9;
+}
+
+.btn-amber-premium {
+    background-color: var(--warning-amber);
+    color: #000000;
+    font-size: 0.85rem;
+}
+
+.btn-amber-premium:hover {
+    background-color: #fbbf24;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+}
+
+/* Modales y Sombreados de Anexos */
+.anexo-card {
+    border: 2px dashed #0284c7 !important;
+}
+
+.anexo-title {
+    color: #0284c7 !important;
+    border-bottom-color: #0284c7 !important;
+}
+
+.bg-nested-card {
+    background-color: #141416 !important;
+    border-color: var(--border-color) !important;
+}
+
+.section-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.export-actions-grid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.result-liquidation-card {
+    background: var(--bg-main) !important;
+    border: 1px solid #0284c7 !important;
+}
+
+.result-liquidation-card h4 {
+    color: #0284c7;
+    margin-bottom: 10px;
+}
+
+.result-liquidation-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.total-row-highlight {
+    background-color: #18181b;
+}
+
+.text-success-highlight {
+    font-weight: 900;
+    color: var(--success-green) !important;
+}
+
+/* Tablas Premium Responsivas */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: #111113;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: var(--transition-standard);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #202023;
+}
+
+.th-action-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.section-header-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Esqueleto animado de carga (Skeleton Loader) */
+.skeleton-row td {
+    padding: 20px 16px !important;
+}
+
+.skeleton-bar {
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, #27272a 25%, #3f3f46 50%, #27272a 75%);
+    background-size: 200% 100%;
+    border-radius: 4px;
+    animation: loadingSkeleton 1.5s infinite;
+}
+
+@keyframes loadingSkeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Estructura para Formularios de Pie */
+.action-footer {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.form-submit-row {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.submit-payroll-btn {
+    background-color: var(--accent-purple);
+    color: white;
+}
+
+/* Casillas de Verificación Especiales */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    user-select: none;
+    color: var(--text-secondary);
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #27272a;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition-standard);
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #3f3f46;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--accent-purple);
+    border-color: var(--accent-purple);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Modales */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    transition: var(--transition-standard);
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+#print-area {
+    padding: 25px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: var(--text-secondary);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: var(--transition-standard);
+}
+
+.close-modal:hover {
+    color: var(--text-primary);
+}
+
+.modal-footer {
+    padding: 15px 25px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    background-color: #111113;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* Toasts de Notificación Estilo Premium */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2000;
+}
+
+.toast {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-purple);
+    color: var(--text-primary);
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    min-width: 280px;
+}
+
+.toast.error {
+    border-left-color: var(--danger-red);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(110%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Clases Utilitarias */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   ESTILOS DE VOLANTES DE PAGO EN PANTALLA E IMPRESIÓN
+   ========================================================================== */
+.payroll-stub {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 25px;
+    border: 1px solid #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    width: 100%;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.payroll-stub * {
+    color: #000000 !important;
+}
+
+.stub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.stub-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stub-logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.logo-bold {
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: block;
+}
+
+.logo-sub {
+    font-size: 0.65rem;
+    display: block;
+}
+
+.stub-title h3 {
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.stub-main-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stub-card {
+    border: 1px solid #000000;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.stub-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stub-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.stub-row label {
+    font-weight: bold;
+}
+
+.highlight-total {
+    border-top: 1px dashed #000;
+    padding-top: 5px;
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+.target-pay {
+    background-color: #f3f4f6 !important;
+    border: 2px solid #000000;
+}
+
+.final-amount {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.stub-table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+.stub-table th {
+    background-color: #e5e7eb !important;
+    border: 1px solid #000000;
+    padding: 6px;
+    font-size: 0.75rem;
+}
+
+.stub-table td {
+    border: 1px solid #000000;
+    padding: 6px;
+    font-size: 0.75rem;
+}
+
+.footer-thanks {
+    text-align: center;
+    font-size: 0.7rem;
+    margin-top: 15px;
+    border-top: 1px solid #000;
+    padding-top: 8px;
+}
+
+/* ==========================================================================
+   SISTEMA DE IMPRESIÓN MECANIZADO DE ALTA PRECISIÓN (FORMATO 2X1)
+   ========================================================================== */
+@media print {
+    @page {
+        size: letter portrait;
+        margin: 6mm 10mm 6mm 10mm;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #print-area-wrapper,
+    #print-area-wrapper * {
+        visibility: visible;
+    }
+
+    #print-area-wrapper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: flex !important;
+        flex-direction: column;
+        background: #ffffff !important;
+    }
+
+    .print-page-block {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        height: 255mm !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .payroll-stub {
+        width: 100% !important;
+        height: 122mm !important;
+        border: 2px dashed #000000 !important;
+        background: #ffffff !important;
+        padding: 10px 15px !important;
+        box-sizing: border-box !important;
+        margin-bottom: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        font-size: 0.8rem !important;
+    }
+
+    .stub-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+    }
+
+    .stub-main-title {
+        font-size: 0.95rem !important;
+        margin-bottom: 6px !important;
+    }
+
+    .stub-card {
+        padding: 5px 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .stub-grid-2 {
+        gap: 6px !important;
+    }
+
+    .stub-row {
+        margin-bottom: 2px !important;
+    }
+
+    .target-pay {
+        margin-top: 4px !important;
+        margin-bottom: 4px !important;
+        padding: 5px 10px !important;
+    }
+
+    .final-amount {
+        font-size: 1.05rem !important;
+    }
+
+    .stub-table th,
+    .stub-table td {
+        padding: 4px 6px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .footer-thanks {
+        margin-top: 6px !important;
+        padding-top: 4px !important;
+    }
+}
+
+/* ==========================================================================
+   NUEVO: LOADER DE ARRANQUE DE LA APLICACIÓN
+   ========================================================================== */
+#app-boot-loader {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-main);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#app-boot-loader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.boot-spinner {
+    width: 54px;
+    height: 54px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--accent-purple);
+    border-radius: 50%;
+    animation: spinLoader 0.8s linear infinite;
+    box-shadow: 0 0 20px var(--glow-purple);
+}
+
+.boot-text {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    animation: pulseText 1.4s ease-in-out infinite;
+}
+
+@keyframes spinLoader {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+}
+
+/* Pulso de la barra de carga superior mientras está activa */
+.loading-bar {
+    animation: barPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+    0%, 100% { box-shadow: 0 0 8px var(--accent-purple); }
+    50% { box-shadow: 0 0 16px var(--accent-purple), 0 0 4px #3b82f6; }
+}
+
+/* Spinner dentro de botones en estado de carga */
+.btn-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spinLoader 0.6s linear infinite;
+    flex-shrink: 0;
+}
+
+.btn.btn-loading {
+    opacity: 0.8;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Caja de información (saldo de vacaciones, etc.) */
+.info-box {
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.info-box strong {
+    color: var(--accent-purple-hover);
+}
+
+/* Transición más viva al mostrar/ocultar secciones y tarjetas */
+.animate-fade-in {
+    animation: fadeInSection 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInSection {
+    from { opacity: 0; transform: translateY(-8px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Entrada suave para filas de tabla recién renderizadas */
+tbody.rows-animated tr {
+    animation: rowFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes rowFadeIn {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+   BANNER DE ESTADO DE CONEXIÓN (MODO OFFLINE REAL)
+   ========================================================================== */
+#offline-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to right, var(--warning-amber), #d97706);
+    color: #000000;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 12px;
+    z-index: 9998;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#offline-banner.visible {
+    transform: translateY(0);
+}
+
+.offline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #000000;
+    animation: pulseText 1s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   SISTEMA DE ANIMACIONES GUÍA (MICRO-INTERACCIONES PREMIUM)
+   Sin cambios de paleta: todo reutiliza las variables de color existentes.
+   El objetivo es sugerir el flujo de trabajo (dónde mirar y qué sigue)
+   de forma ambiental, sin rótulos ni flechas de "Paso 1 / Paso 2".
+   ========================================================================== */
+
+/* Entrada orquestada de los bloques superiores al arrancar la aplicación */
+.boot-cascade {
+    opacity: 0;
+    animation: cascadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cascadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Revelado progresivo de secciones al llegar a ellas con scroll */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Cascada de campos al aparecer un formulario, insinuando el orden de llenado */
+.animate-fade-in .form-group {
+    opacity: 0;
+    animation: fieldCascade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fieldCascade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in .form-group:nth-child(1)  { animation-delay: 0.04s; }
+.animate-fade-in .form-group:nth-child(2)  { animation-delay: 0.08s; }
+.animate-fade-in .form-group:nth-child(3)  { animation-delay: 0.12s; }
+.animate-fade-in .form-group:nth-child(4)  { animation-delay: 0.16s; }
+.animate-fade-in .form-group:nth-child(5)  { animation-delay: 0.20s; }
+.animate-fade-in .form-group:nth-child(6)  { animation-delay: 0.24s; }
+.animate-fade-in .form-group:nth-child(7)  { animation-delay: 0.28s; }
+.animate-fade-in .form-group:nth-child(8)  { animation-delay: 0.32s; }
+.animate-fade-in .form-group:nth-child(9)  { animation-delay: 0.36s; }
+.animate-fade-in .form-group:nth-child(n+10) { animation-delay: 0.40s; }
+
+/* Guía ambiental: invita suavemente a configurar empleados cuando aún no hay ninguno */
+.btn-guide-beacon {
+    animation: beaconPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes beaconPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+    50% { box-shadow: 0 0 0 5px var(--glow-purple), 0 0 16px 4px var(--glow-purple); }
+}
+
+/* Barrido de luz en botones principales: insinúa la acción sin texto adicional */
+.btn-primary::after,
+.btn-anexo::after,
+.btn-anexo-dark::after,
+.submit-payroll-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-anexo:hover::after,
+.btn-anexo-dark:hover::after,
+.submit-payroll-btn:hover::after {
+    left: 130%;
+}
+
+/* Indicador de expandir/colapsar en los botones de secciones plegables */
+#btn-toggle-master::before,
+#btn-toggle-anexo::before {
+    content: "▸";
+    display: inline-block;
+    font-size: 0.7rem;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+#btn-toggle-master.expanded::before,
+#btn-toggle-anexo.expanded::before {
+    transform: rotate(90deg);
+}
+
+/* Elevación táctil de las tarjetas de módulos del Anexo */
+.bg-nested-card {
+    transition: var(--transition-standard), transform 0.3s ease;
+}
+
+.bg-nested-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Acento de fila activa al pasar el cursor, para escanear tablas con más claridad */
+tbody tr td:first-child {
+    transition: box-shadow 0.2s ease;
+}
+
+tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent-purple);
+}
+
+/* Anillo de foco accesible y consistente para navegación por teclado */
+.btn:focus-visible,
+.form-group input:focus-visible,
+.form-group select:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 2px;
+}
+
+/* Barra de cuenta regresiva dentro de las notificaciones toast */
+.toast {
+    position: relative;
+    padding-bottom: 19px;
+    overflow: hidden;
+}
+
+.toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--accent-purple);
+    opacity: 0.55;
+    animation: toastCountdown 4s linear forwards;
+}
+
+.toast.error .toast-progress {
+    background: var(--danger-red);
+}
+
+@keyframes toastCountdown {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+/* Transición de apertura/cierre del modal de recibo */
+.modal {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.modal.open {
+    opacity: 1;
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+    .boot-cascade,
+    .reveal-on-scroll,
+    .animate-fade-in .form-group,
+    .btn-guide-beacon,
+    .toast-progress {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .btn-primary::after,
+    .btn-anexo::after,
+    .btn-anexo-dark::after,
+    .submit-payroll-btn::after {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE MÓVIL (PWA PORTRAIT-PRIMARY)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        gap: 14px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    .logo-area {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .brand-title {
+        font-size: 1.4rem;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .header-actions .btn {
+        width: 100%;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 1.05rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .action-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group .btn,
+    .action-footer > .btn {
+        width: 100%;
+    }
+
+    .form-submit-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .submit-payroll-btn {
+        width: 100%;
+    }
+
+    .export-actions-grid {
+        flex-direction: column;
+    }
+
+    .export-actions-grid .btn {
+        width: 100%;
+    }
+
+    .th-action-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .section-header-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .stub-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    /* TABLAS COMO TARJETAS APILADAS (SIN SCROLL HORIZONTAL FORZADO) */
+    .table-responsive table thead {
+        display: none;
+    }
+
+    .table-responsive table,
+    .table-responsive table tbody,
+    .table-responsive table tr,
+    .table-responsive table td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-responsive table tr {
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        padding: 6px 12px;
+        background: var(--bg-main);
+    }
+
+    .table-responsive table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--border-color);
+        text-align: right;
+    }
+
+    .table-responsive table td:last-child {
+        border-bottom: none;
+    }
+
+    .table-responsive table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        font-size: 0.68rem;
+        letter-spacing: 0.5px;
+        text-align: left;
+        margin-right: 10px;
+        flex-shrink: 0;
+    }
+
+    .table-responsive table td.cell-nolabel {
+        justify-content: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .table-responsive table td.cell-nolabel::before {
+        content: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-title {
+        font-size: 1.15rem;
+    }
+
+    .logo-text small {
+        font-size: 0.65rem;
+    }
+
+    .btn {
+        font-size: 0.85rem;
+        padding: 9px 14px;
+    }
+
+    .toast {
+        min-width: unset;
+        width: calc(100vw - 40px);
+    }
+}

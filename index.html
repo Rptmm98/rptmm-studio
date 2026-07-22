@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discomsa - Consola de Control de Nómina Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loader de Arranque de la Aplicación -->
+    <div id="app-boot-loader">
+        <div class="boot-spinner"></div>
+        <span class="boot-text">Sincronizando con Firebase...</span>
+    </div>
+
+    <!-- Banner de Estado de Conexión -->
+    <div id="offline-banner">
+        <span class="offline-dot"></span>
+        <span id="offline-banner-text">Sin conexión — trabajando con datos en caché. Los cambios se sincronizarán al reconectar.</span>
+        <span id="offline-pending-count"></span>
+    </div>
+
+    <!-- Sincronizador Global / Loader Superior NASA -->
+    <div id="global-loading-bar" class="loading-bar"></div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="container">
+        <!-- Encabezado Principal Corporativo -->
+        <header class="main-header">
+            <div class="logo-area">
+                <!-- Se reemplaza el onerror con un SVG dinámico premium si el logo físico no carga -->
+                <img src="logo.png" alt="Discomsa Logo" class="brand-logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%220.9em%22 font-size=%2290%22>💼</text></svg>';">
+                <div class="logo-text">
+                    <h1 class="brand-title">DISCOMSA</h1>
+                    <small>Distribuidora y Comercializadora Santos Aybar</small>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-toggle-master" class="btn btn-secondary">⚙️ Administrar Empleados</button>
+                <button id="btn-toggle-anexo" class="btn btn-anexo">🚀 Anexo: Módulos Avanzados</button>
+            </div>
+        </header>
+
+        <!-- Sección: Administrador de Empleados Maestros -->
+        <section id="master-employee-section" class="card hidden">
+            <div class="card-header-wrapper">
+                <h2>Registro de Empleados</h2>
+                <span class="badge badge-purple">Base de Datos Fija</span>
+            </div>
+            <form id="master-employee-form">
+                <input type="hidden" id="master-emp-id">
+
+                <!-- Importador de Archivo de Empleados Dropzone Premium -->
+                <div class="import-zone">
+                    <label class="import-label">📂 Cargar desde Archivo (CSV / Texto)</label>
+                    <p class="import-help">Suba un archivo delimitado por comas (,) o punto y coma (;) con columnas: <strong>Cedula, Nombre, NSS, Cuenta, Grupo</strong>. Opcionales: <strong>Sueldo_Nominal, Sueldo_Base, Fecha_Ingreso</strong> (AAAA-MM-DD).</p>
+                    <input type="file" id="import-employee-file" accept=".csv, .txt">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="master-name">Nombre Completo</label>
+                        <input type="text" id="master-name" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-cedula">Cédula</label>
+                        <input type="text" id="master-cedula" required placeholder="001-0000000-0">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-nss">NSS (Seguridad Social)</label>
+                        <input type="text" id="master-nss" placeholder="10000000000">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-bank">Cuenta Bancaria</label>
+                        <input type="text" id="master-bank" required placeholder="790000000">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-income-type">Tipo de Ingreso</label>
+                        <select id="master-income-type">
+                            <option value="Fijo">Sueldo Fijo</option>
+                            <option value="Editable">Editable</option>
+                        </select>
+                    </div>
+                    <!-- CAMPO DINÁMICO OCULTO INICIALMENTE -->
+                    <div class="form-group hidden animate-fade-in" id="wrapper-custom-salary">
+                        <label for="master-custom-salary" class="accent-label">Sueldo Base Quincenal (RD$)</label>
+                        <input type="number" id="master-custom-salary" step="0.01" placeholder="Ej. 12500.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-group">Grupo de Nómina</label>
+                        <select id="master-group">
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Administración">Administración</option>
+                            <option value="Ventas">Ventas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="master-fecha-ingreso">Fecha de Ingreso</label>
+                        <input type="date" id="master-fecha-ingreso">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-sueldo-nominal">Sueldo Nominal Mensual (RD$)</label>
+                        <input type="number" id="master-sueldo-nominal" step="0.01" placeholder="Ej. 20000.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="master-sueldo-base">Sueldo Base Quincenal (RD$)</label>
+                        <input type="number" id="master-sueldo-base" step="0.01" placeholder="Ej. 10000.00">
+                    </div>
+                </div>
+                <p class="section-desc" style="margin-top:10px;">💡 Si completas el <strong>Sueldo Base Quincenal</strong> se usará directamente. Si solo pones el <strong>Sueldo Nominal Mensual</strong>, el sistema calculará el quincenal automáticamente (÷2). Si dejas ambos vacíos, se usará el sueldo por defecto de la empresa.</p>
+                <div class="action-footer">
+                    <div class="btn-group">
+                        <button type="submit" id="btn-save-master" class="btn btn-primary">Guardar en Base de Datos</button>
+                        <button type="button" id="btn-cancel-master" class="btn btn-secondary hidden">Cancelar Edición</button>
+                    </div>
+                    <button type="button" id="btn-close-master" class="btn btn-danger">Cerrar Administrador</button>
+                </div>
+            </form>
+
+            <div class="table-responsive" style="margin-top: 20px;">
+                <table id="master-employees-table">
+                    <thead>
+                        <tr>
+                            <th>Cédula</th>
+                            <th>Nombre</th>
+                            <th>Grupo</th>
+                            <th>Cuenta</th>
+                            <th>
+                                <div class="th-action-wrapper">
+                                    <span>Acciones</span>
+                                    <button type="button" id="btn-bulk-delete-master" class="btn btn-danger btn-small" title="Eliminar todos los empleados del maestro">🗑️ Todo</button>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Esqueleto de Carga por defecto -->
+                        <tr class="skeleton-row"><td colspan="5"><div class="skeleton-bar"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE ANEXO: MÓDULOS AVANZADOS -->
+        <section id="anexo-avanzado-section" class="card hidden anexo-card">
+            <h2 class="anexo-title">Anexo Corporativo</h2>
+
+            <div class="grid-2">
+                <!-- Bloque 1: Exportadores Masivos BHD Leon -->
+                <div class="card bg-nested-card">
+                    <h3>🏦 Dispersión Bancaria Masiva BHD León y TSS</h3>
+                    <p class="section-desc">Genera la matriz analizada para la carga masiva automatizada de pagos en el portal comercial BHD León y la Tesorería de la Seguridad Social (TSS).</p>
+                    <div class="export-actions-grid">
+                        <button id="btn-export-bhd-excel" class="btn btn-success-premium">📊 Descargar Excel Dispersión BHD</button>
+                        <button id="btn-export-excel-tss" class="btn btn-success-standard">📊 Exportar Excel TSS</button>
+                        <button id="btn-export-excel-contadora" class="btn btn-blue-premium">📊 Detalle General Contadora</button>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Motor Financiero de Prestaciones -->
+                <div class="card bg-nested-card">
+                    <h3>⚖️ Calculadora Legal de Prestaciones y Liquidación</h3>
+                    <p class="section-desc">Cálculo matemático regulado según la normativa del Código de Trabajo de la República Dominicana.</p>
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div class="form-group">
+                            <label>Fecha Entrada</label>
+                            <input type="date" id="liq-fecha-ingreso" value="2024-01-01">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Salida</label>
+                            <input type="date" id="liq-fecha-salida" value="2026-07-01">
+                        </div>
+                    </div>
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                        <div class="form-group">
+                            <label>Sueldo Mensual</label>
+                            <input type="number" id="liq-sueldo" value="20000" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Desvinculación</label>
+                            <select id="liq-tipo">
+                                <option value="despido">Despido Injustificado / Desahucio</option>
+                                <option value="renuncia">Renuncia Voluntaria</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="btn-calcular-prestaciones" class="btn btn-anexo-dark">🧮 Calcular Estructura de Liquidación</button>
+                </div>
+            </div>
+
+            <!-- Resultados del Motor de Liquidación -->
+            <div id="wrapper-resultados-liquidacion" class="card hidden result-liquidation-card">
+                <h4>Estructura de Liquidación Calculada</h4>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concepto Laboral</th>
+                                <th>Días Computados</th>
+                                <th>Cálculo Proporcional Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Preaviso Legal</td><td id="cell-dias-preaviso" class="text-center">0</td><td id="cell-monto-preaviso" class="text-right">RD$ 0.00</td></tr>
+                            <tr><td>Auxilio de Cesantía</td><td id="cell-dias-cesantia" class="text-center">0</td><td id="cell-monto-cesantia" class="text-right">RD$ 0.00</td></tr>
+                            <tr><td>Vacaciones No Disfrutadas</td><td id="cell-dias-vacaciones" class="text-center">0</td><td id="cell-monto-vacaciones" class="text-right">RD$ 0.00</td></tr>
+                            <tr><td>Salario de Navidad (Regalía Proporcional)</td><td id="cell-dias-navidad" class="text-center">Proporcional</td><td id="cell-monto-navidad" class="text-right">RD$ 0.00</td></tr>
+                            <tr class="total-row-highlight"><td><strong>Monto de Liquidación Estimado:</strong></td><td>-</td><td id="cell-total-liquidacion" class="text-right text-success-highlight">RD$ 0.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="result-liquidation-footer">
+                    <button id="btn-guardar-liquidacion-firebase" class="btn btn-primary">💾 Guardar Historial en Firebase</button>
+                </div>
+            </div>
+
+            <!-- Módulos: Vacaciones y Licencias -->
+            <div class="grid-2">
+                <div class="card bg-nested-card">
+                    <h3>🏖️ Gestión de Vacaciones</h3>
+                    <p class="section-desc">Saldo calculado según Art. 177 del Código de Trabajo (14 días laborables por año de servicio).</p>
+                    <form id="vacaciones-form">
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label for="vac-empleado">Empleado</label>
+                            <select id="vac-empleado" required>
+                                <option value="">-- Seleccione un empleado --</option>
+                            </select>
+                        </div>
+                        <div id="vac-saldo-info" class="info-box hidden"></div>
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0;">
+                            <div class="form-group">
+                                <label for="vac-fecha-inicio">Fecha Inicio</label>
+                                <input type="date" id="vac-fecha-inicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vac-fecha-fin">Fecha Fin</label>
+                                <input type="date" id="vac-fecha-fin" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="btn-save-vacacion" class="btn btn-anexo-dark">🏖️ Registrar Vacaciones Tomadas</button>
+                    </form>
+                    <div class="table-responsive" style="margin-top:15px; max-height:220px; overflow-y:auto;">
+                        <table id="vacaciones-table">
+                            <thead><tr><th>Empleado</th><th>Del</th><th>Al</th><th>Días</th></tr></thead>
+                            <tbody><tr class="skeleton-row"><td colspan="4"><div class="skeleton-bar"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card bg-nested-card">
+                    <h3>📋 Licencias y Permisos</h3>
+                    <p class="section-desc">Registro de permisos médicos, personales, maternidad/paternidad o duelo.</p>
+                    <form id="licencia-form">
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group">
+                                <label for="lic-empleado">Empleado</label>
+                                <select id="lic-empleado" required>
+                                    <option value="">-- Seleccione --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="lic-tipo">Tipo de Licencia</label>
+                                <select id="lic-tipo">
+                                    <option value="Médica">Médica</option>
+                                    <option value="Personal">Personal</option>
+                                    <option value="Maternidad">Maternidad</option>
+                                    <option value="Paternidad">Paternidad</option>
+                                    <option value="Duelo">Duelo</option>
+                                    <option value="Otra">Otra</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group">
+                                <label for="lic-fecha-inicio">Fecha Inicio</label>
+                                <input type="date" id="lic-fecha-inicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lic-fecha-fin">Fecha Fin</label>
+                                <input type="date" id="lic-fecha-fin" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label for="lic-motivo">Nota / Motivo</label>
+                            <input type="text" id="lic-motivo" placeholder="Opcional">
+                        </div>
+                        <button type="submit" id="btn-save-licencia" class="btn btn-anexo-dark">📋 Registrar Licencia</button>
+                    </form>
+                    <div class="table-responsive" style="margin-top:15px; max-height:220px; overflow-y:auto;">
+                        <table id="licencias-table">
+                            <thead><tr><th>Empleado</th><th>Tipo</th><th>Del</th><th>Al</th><th>Días</th></tr></thead>
+                            <tbody><tr class="skeleton-row"><td colspan="5"><div class="skeleton-bar"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulos: Horas Extras e Impuestos RD -->
+            <div class="grid-2">
+                <div class="card bg-nested-card">
+                    <h3>⏱️ Registro de Horas Extras</h3>
+                    <p class="section-desc">Recargos según Código de Trabajo RD: diurna/nocturna +35%, feriado o día de descanso +100%.</p>
+                    <form id="horas-extra-form">
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group">
+                                <label for="he-empleado">Empleado</label>
+                                <select id="he-empleado" required>
+                                    <option value="">-- Seleccione --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="he-tipo">Tipo de Recargo</label>
+                                <select id="he-tipo">
+                                    <option value="0.35">Diurna / Nocturna (+35%)</option>
+                                    <option value="1.00">Feriado / Día de Descanso (+100%)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                            <div class="form-group">
+                                <label for="he-fecha">Fecha</label>
+                                <input type="date" id="he-fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="he-horas">Cantidad de Horas</label>
+                                <input type="number" id="he-horas" step="0.5" min="0.5" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="btn-save-horas-extra" class="btn btn-anexo-dark">⏱️ Registrar Horas Extras</button>
+                    </form>
+                    <div class="table-responsive" style="margin-top:15px; max-height:220px; overflow-y:auto;">
+                        <table id="horas-extra-table">
+                            <thead><tr><th>Empleado</th><th>Fecha</th><th>Horas</th><th>Recargo</th><th>Monto</th></tr></thead>
+                            <tbody><tr class="skeleton-row"><td colspan="5"><div class="skeleton-bar"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card bg-nested-card">
+                    <h3>🏛️ Configuración de Impuestos RD</h3>
+                    <p class="section-desc">Tasas oficiales de la Seguridad Social. Ajústalas aquí si la ley cambia, sin tocar el código.</p>
+                    <form id="config-impuestos-form">
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group">
+                                <label for="cfg-afp">AFP Empleado (%)</label>
+                                <input type="number" id="cfg-afp" step="0.01" value="2.87">
+                            </div>
+                            <div class="form-group">
+                                <label for="cfg-sfs">SFS Empleado (%)</label>
+                                <input type="number" id="cfg-sfs" step="0.01" value="3.04">
+                            </div>
+                        </div>
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                            <div class="form-group">
+                                <label for="cfg-infotep">INFOTEP Patronal (%)</label>
+                                <input type="number" id="cfg-infotep" step="0.01" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="cfg-tss-fijo-q2">Monto Fijo TSS 2da Quincena (RD$)</label>
+                                <input type="number" id="cfg-tss-fijo-q2" step="0.01" value="1016.11">
+                            </div>
+                        </div>
+                        <button type="submit" id="btn-save-config-impuestos" class="btn btn-anexo-dark">💾 Guardar Configuración de Tasas</button>
+                    </form>
+                    <p id="cfg-impuestos-status" class="section-desc" style="margin-top:10px;"></p>
+                </div>
+            </div>
+
+            <!-- Bitácora de Auditoría -->
+            <div class="card bg-nested-card">
+                <h3>🔍 Bitácora de Auditoría del Sistema</h3>
+                <p class="section-desc">Registro automático de altas, ediciones, bajas y pagos procesados en el sistema.</p>
+                <div class="table-responsive" style="max-height: 260px; overflow-y: auto;">
+                    <table id="auditoria-table">
+                        <thead><tr><th>Fecha y Hora</th><th>Acción</th><th>Detalle</th></tr></thead>
+                        <tbody><tr class="skeleton-row"><td colspan="3"><div class="skeleton-bar"></div></td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejecución de Nómina Quincenal -->
+        <main class="card">
+            <h2>Procesamiento de Transacción Quincenal</h2>
+            <form id="payroll-execution-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <div class="form-group-header-row">
+                            <label for="select-employee">Empleado Maestro</label>
+                            <div class="bulk-checkbox-wrapper">
+                                <input type="checkbox" id="bulk-apply-employees">
+                                <label for="bulk-apply-employees">Procesar Todos</label>
+                            </div>
+                        </div>
+                        <select id="select-employee" required>
+                            <option value="">-- Seleccione un empleado --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="corte-quincena">Corte Quincenal</label>
+                        <select id="corte-quincena">
+                            <option value="15">1ra Q</option>
+                            <option value="30" selected>2da Q</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-days">Días Trabajados</label>
+                        <input type="number" id="emp-days" value="12" min="0" max="15" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bono-ventas">Incentivo / Comisión Ventas</label>
+                        <input type="number" id="bono-ventas" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="bono-por-venta">Bono por Venta</label>
+                        <input type="number" id="bono-por-venta" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="bono-extra-editable">Bono Extra</label>
+                        <input type="number" id="bono-extra-editable" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="bono-extra">Bono de Compensación Adicional</label>
+                        <input type="number" id="bono-extra" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="ganancia-regalia">Regalía Pascual</label>
+                        <input type="number" id="ganancia-regalia" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="ganancia-vacaciones">Vacaciones</label>
+                        <input type="number" id="ganancia-vacaciones" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="cxc">Deducción (CxC / Préstamos)</label>
+                        <input type="number" id="cxc" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="nota-pago">Comentario / Nota</label>
+                        <input type="text" id="nota-pago" placeholder="Ninguna">
+                    </div>
+                </div>
+
+                <div class="form-submit-row">
+                    <label class="checkbox-container">
+                        Aplicar Retenciones de Ley TSS (5.91%)
+                        <input type="checkbox" id="aplicar-tss" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                    <button type="submit" class="btn btn-primary submit-payroll-btn">💾 Guardar y Procesar Pago</button>
+                </div>
+            </form>
+        </main>
+
+        <!-- Transacciones del Ciclo Actual -->
+        <section class="card">
+            <div class="section-header-inline">
+                <h2 style="margin-bottom:0; border:none; padding:0;">Transacciones Registradas en el Corte</h2>
+                <button id="btn-print-selected" class="btn btn-amber-premium">🖨️ Imprimir Recibos Seleccionados</button>
+            </div>
+            <div class="table-responsive">
+                <table id="employee-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px; text-align: center;"><input type="checkbox" id="th-select-all"></th>
+                            <th>Cédula</th>
+                            <th>Empleado</th>
+                            <th>Grupo</th>
+                            <th>Corte</th>
+                            <th>Días</th>
+                            <th>MONTO A PAGAR</th>
+                            <th>
+                                <div class="th-action-wrapper">
+                                    <span>Acciones</span>
+                                    <select id="bulk-delete-select">
+                                        <option value="">-- Masivo --</option>
+                                        <option value="delete-selected">🗑️ Eliminar Seleccionados</option>
+                                    </select>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="skeleton-row"><td colspan="8"><div class="skeleton-bar"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reporte Consolidado Realtime e Historial -->
+        <section class="grid-2">
+            <div class="card">
+                <div class="section-header-inline">
+                    <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Reporte Consolidado</h2>
+                    <select id="report-group-filter" style="padding: 5px 10px; font-size: 0.85rem;">
+                        <option value="Todos">Todos los Grupos</option>
+                    </select>
+                </div>
+                <div id="report-summary"></div>
+            </div>
+
+            <div class="card">
+                <h2>Historial General Ledger (Auditoría Continua)</h2>
+                <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Cédula</th>
+                                <th>Nombre</th>
+                                <th>Ciclo</th>
+                                <th>Bruto</th>
+                                <th>Deducciones</th>
+                                <th>MONTO A PAGAR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="skeleton-row"><td colspan="7"><div class="skeleton-bar"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Interfaz Modal para el Recibo de Pago Individual -->
+    <div id="invoice-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+
+            <div id="print-area">
+                <div class="payroll-stub" id="stub-template-modal">
+                    <div class="stub-header">
+                        <div class="stub-logo-area">
+                            <img src="logo.png" alt="Logo" class="stub-logo-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%220.9em%22 font-size=%2290%22>💼</text></svg>';">
+                            <div class="stub-logo-text">
+                                <span class="logo-bold">DISCOMSA</span>
+                                <span class="logo-sub">Distribuidora y Comercializadora Santos Aybar</span>
+                            </div>
+                        </div>
+                        <div class="stub-title">
+                            <h3 id="lbl-main-title">VOLANTE DE PAGO</h3>
+                        </div>
+                    </div>
+
+                    <h4 class="stub-main-title">Comprobante de Pago de Nómina</h4>
+
+                    <div class="stub-card stub-grid-2">
+                        <div>
+                            <div class="stub-row"><label>Empleado:</label> <span id="lbl-emp-name"></span></div>
+                            <div class="stub-row"><label>Cédula:</label> <span id="lbl-cedula"></span></div>
+                            <div class="stub-row"><label>NSS:</label> <span id="lbl-nss"></span></div>
+                        </div>
+                        <div>
+                            <div class="stub-row"><label>Fecha Emisión:</label> <span id="lbl-date"></span></div>
+                            <div class="stub-row"><label>Grupo Nómina:</label> <span id="lbl-group"></span></div>
+                            <div class="stub-row"><label>Método de Pago:</label> <span>Transferencia BHD León</span></div>
+                        </div>
+                    </div>
+
+                    <div class="stub-grid-2" style="align-items: start; gap: 15px;">
+                        <div class="stub-card" style="margin-bottom:0;">
+                            <strong style="display:block; border-bottom:1px solid #000; padding-bottom:2px; margin-bottom:5px; font-size:0.8rem; text-transform:uppercase;">Ingresos Percibidos</strong>
+
+                            <div class="stub-row" style="display: none;">
+                                <span id="lbl-days"></span>
+                                <span id="lbl-bruto-base">0.00</span>
+                            </div>
+
+                            <div class="stub-row">
+                                <span>Sueldo Base Quincenal:</span>
+                                <strong id="lbl-sueldo-visible-modal">RD$ 0.00</strong>
+                            </div>
+
+                            <div class="stub-row"><span>Comisión por Ventas:</span> <span id="lbl-b-ventas">0.00</span></div>
+                            <div class="stub-row"><span>Bono por venta:</span> <span id="lbl-b-venta-extra">0.00</span></div>
+                            <div class="stub-row"><span>Bono extra:</span> <span id="lbl-b-extra-editable">0.00</span></div>
+                            <div class="stub-row"><span>Bono de Compensación:</span> <span id="lbl-b-extra">0.00</span></div>
+                            <div class="stub-row"><span>Regalía Pascual:</span> <span id="lbl-b-regalia">0.00</span></div>
+                            <div class="stub-row"><span>Vacaciones:</span> <span id="lbl-b-vacaciones">0.00</span></div>
+                            <div class="stub-row highlight-total"><strong>Total Ingresos Brutos:</strong> <strong id="lbl-total-ganancias">0.00</strong></div>
+                        </div>
+
+                        <div class="stub-card" style="margin-bottom:0;">
+                            <strong style="display:block; border-bottom:1px solid #000; padding-bottom:2px; margin-bottom:5px; font-size:0.8rem; text-transform:uppercase;">Retenciones y Descuentos</strong>
+                            <div class="stub-row"><span>AFP:</span> <span id="lbl-d-afp">0.00</span></div>
+                            <div class="stub-row"><span>SFS:</span> <span id="lbl-d-sfs">0.00</span></div>
+                            <div class="stub-row"><span>Cuentas por Cobrar (CxC):</span> <span id="lbl-d-cxc">0.00</span></div>
+                            <div class="stub-row highlight-total"><strong>Total Deducciones:</strong> <strong id="lbl-total-deducciones">0.00</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="stub-card target-pay" style="margin-top: 10px; margin-bottom:10px; padding: 8px 12px; display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="font-size: 1rem; text-transform:uppercase;">MONTO A PAGAR:</strong>
+                        <strong class="final-amount" id="lbl-neto-final">RD$ 0.00</strong>
+                    </div>
+
+                    <div class="stub-card">
+                        <strong style="display:block; font-size:0.75rem; border-bottom:1px solid #000; margin-bottom:2px;">Detalles de la Transacción</strong>
+                        <table class="stub-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha Registro</th>
+                                    <th>MONTO A PAGAR</th>
+                                    <th>Nota Adicional</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td id="lbl-table-date"></td>
+                                    <td id="lbl-table-monto" style="font-weight:700;"></td>
+                                    <td id="lbl-table-nota"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="footer-thanks">Documento emitido de forma oficial por el departamento de nómina de DISCOMSA.</p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btn-print-modal" class="btn btn-print">🖨️ Imprimir Copia de este Volante</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="print-area-wrapper" style="display: none;"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
